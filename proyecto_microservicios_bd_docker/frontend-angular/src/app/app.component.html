@@ -1,0 +1,49 @@
+<div class="page">
+  <header>
+    <h1>Microservicios Dockerizados</h1>
+    <p>Angular + Nginx + Gateway + PostgreSQL + MySQL</p>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Estudiantes - PostgreSQL</h2>
+      <form (ngSubmit)="saveStudent()" class="form">
+        <input name="name" [(ngModel)]="studentForm.name" placeholder="Nombre" required>
+        <input name="lastname" [(ngModel)]="studentForm.lastname" placeholder="Apellido" required>
+        <input name="age" [(ngModel)]="studentForm.age" type="number" placeholder="Edad">
+        <input name="email" [(ngModel)]="studentForm.email" placeholder="Correo">
+        <input name="idCourse" [(ngModel)]="studentForm.idCourse" type="number" placeholder="ID curso">
+        <button type="submit">{{ editingStudentId ? 'Actualizar' : 'Guardar' }}</button>
+        <button type="button" class="secondary" (click)="resetStudent()">Limpiar</button>
+      </form>
+      <table>
+        <thead><tr><th>ID</th><th>Nombre</th><th>Apellido</th><th>Edad</th><th>Correo</th><th>Curso</th><th>Acciones</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let s of students">
+            <td>{{s.id}}</td><td>{{s.name}}</td><td>{{s.lastname}}</td><td>{{s.age}}</td><td>{{s.email}}</td><td>{{s.idCourse}}</td>
+            <td><button (click)="editStudent(s)">Editar</button><button class="danger" (click)="deleteStudent(s.id)">Eliminar</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Cursos - MySQL</h2>
+      <form (ngSubmit)="saveCourse()" class="form">
+        <input name="courseName" [(ngModel)]="courseForm.name" placeholder="Curso" required>
+        <input name="teacher" [(ngModel)]="courseForm.teacher" placeholder="Profesor" required>
+        <button type="submit">{{ editingCourseId ? 'Actualizar' : 'Guardar' }}</button>
+        <button type="button" class="secondary" (click)="resetCourse()">Limpiar</button>
+      </form>
+      <table>
+        <thead><tr><th>ID</th><th>Curso</th><th>Profesor</th><th>Acciones</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let c of courses">
+            <td>{{c.id}}</td><td>{{c.name}}</td><td>{{c.teacher}}</td>
+            <td><button (click)="editCourse(c)">Editar</button><button class="danger" (click)="deleteCourse(c.id)">Eliminar</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

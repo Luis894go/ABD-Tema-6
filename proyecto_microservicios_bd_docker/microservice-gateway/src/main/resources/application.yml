@@ -1,0 +1,16 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: microservice-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: student-service
+          uri: http://student:8081
+          predicates:
+            - Path=/api/student/**
+        - id: course-service
+          uri: http://course:8091
+          predicates:
+            - Path=/api/courses/**

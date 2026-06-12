@@ -1,0 +1,76 @@
+services:
+  postgres-db:
+    image: postgres:15
+    container_name: postgres-student
+    environment:
+      POSTGRES_DB: studentdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-net
+
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-course
+    environment:
+      MYSQL_DATABASE: coursedb
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - app-net
+
+  student:
+    build: ./microservice-student
+    container_name: student-service
+    depends_on:
+      - postgres-db
+    ports:
+      - "8081:8081"
+    networks:
+      - app-net
+
+  course:
+    build: ./microservice-course
+    container_name: course-service
+    depends_on:
+      - mysql-db
+    ports:
+      - "8091:8091"
+    networks:
+      - app-net
+
+  gateway:
+    build: ./microservice-gateway
+    container_name: gateway-service
+    depends_on:
+      - student
+      - course
+    ports:
+      - "8080:8080"
+    networks:
+      - app-net
+
+  frontend:
+    build: ./frontend-angular
+    container_name: angular-nginx
+    depends_on:
+      - gateway
+    ports:
+      - "80:80"
+    networks:
+      - app-net
+
+volumes:
+  postgres_data:
+  mysql_data:
+
+networks:
+  app-net:
+    driver: bridge
